@@ -38,7 +38,8 @@ export const metadata: Metadata = {
   applicationName: 'Ofika',
   keywords: [
     'carte de visite NFC', 'carte de visite digitale', 'carte de visite Abidjan', "carte NFC Côte d'Ivoire",
-    'QR code carte de visite', 'profil professionnel', 'link in bio', 'Ofika',
+    'carte connectée Abidjan', "vCard Côte d'Ivoire", 'QR code carte de visite', 'profil professionnel',
+    'link in bio', 'networking Abidjan', 'badge NFC CI', 'Ofika',
   ],
   manifest: '/manifest.json',
   appleWebApp: {
@@ -47,7 +48,13 @@ export const metadata: Metadata = {
     title: 'Ofika',
   },
   other: {
-    'mobile-web-app-capable': 'yes'
+    'mobile-web-app-capable': 'yes',
+    'geo.region': 'CI-AB',
+    'geo.placename': "Abidjan, Côte d'Ivoire",
+    'geo.position': '5.359952;-4.008256',
+    'ICBM': '5.359952, -4.008256',
+    'dc.coverage': "Côte d'Ivoire, UEMOA",
+    'target-country': 'ci',
   },
   icons: {
     icon: [
@@ -98,6 +105,24 @@ const STRUCTURED_DATA = {
       slogan: 'Tout est là.',
       description: SITE_DESCRIPTION,
       areaServed: { '@type': 'Country', name: "Côte d'Ivoire" },
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Abidjan',
+        addressRegion: 'Lagunes',
+        addressCountry: 'CI',
+      },
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: 5.359952,
+        longitude: -4.008256,
+      },
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'customer support',
+        email: 'krsidoine7@gmail.com',
+        availableLanguage: ['French', 'English'],
+        areaServed: 'CI',
+      },
     },
     {
       '@type': 'WebSite',
@@ -121,6 +146,19 @@ const STRUCTURED_DATA = {
         priceCurrency: 'XOF',
         availability: 'https://schema.org/InStock',
         url: `${SITE_URL}/get-started`,
+        shippingDetails: {
+          '@type': 'OfferShippingDetails',
+          shippingRate: {
+            '@type': 'MonetaryAmount',
+            value: 0,
+            currency: 'XOF',
+          },
+          shippingDestination: {
+            '@type': 'DefinedRegion',
+            addressCountry: 'CI',
+            addressRegion: 'Abidjan',
+          },
+        },
       },
     },
   ],

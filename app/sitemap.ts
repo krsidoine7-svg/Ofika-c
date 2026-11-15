@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next'
-import { createPublicClient } from '@/lib/supabase/public'
+import { createAdminClient } from '@/lib/supabase/service-role'
 
 // Régénéré au plus toutes les heures
 export const revalidate = 3600
@@ -19,7 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Profils publics et actifs : chaque client gagne en visibilité sur Google
   let profilePages: MetadataRoute.Sitemap = []
   try {
-    const supabase = createPublicClient()
+    const supabase = createAdminClient()
     const { data } = await supabase
       .from('profiles')
       .select('username, custom_url, updated_at')
