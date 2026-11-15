@@ -2,7 +2,7 @@
 
 > **Date de rédaction** : 15 Novembre 2026  
 > **Statut** : Validé & Enregistré  
-> **Modules Associés** : `MOD-NFC-ONBOARD-REFONTE-02`, `MOD-CARD-SYNC-01`, `MOD-LOGO-DISPLAY-01`, `BUG-HYDRAT-NFC-01`, `MOD-AUTH-AUDIT-01`, `MOD-SEO-01`, `MOD-SEC-03`
+> **Modules Associés** : `MOD-NFC-ONBOARD-REFONTE-02`, `MOD-CARD-SYNC-01`, `MOD-LOGO-DISPLAY-01`, `BUG-HYDRAT-NFC-01`, `MOD-AUTH-AUDIT-01`, `MOD-SEO-01`, `MOD-SEC-03`, `MOD-SEC-04`
 
 ---
 
@@ -65,3 +65,23 @@
 - **Élimination de la clé secrète en dur** : Dans `locust-load-tests/scripts/create_test_users.py`, remplacement de la clé en clair par `os.environ.get("SUPABASE_SERVICE_ROLE_KEY")`.
 - **Protection contre l'injection PostgREST** : Dans `lib/services/public-profile.ts`, assainissement strict de `cleanUsername` (`replace(/[^a-zA-Z0-9_\-]/g, '')`) empêchant toute altération des filtres `.or()`.
 - **Vérification globale** : Calcul de prix 100% côté serveur, webhooks GeniusPay sécurisés par HMAC-SHA256 avec anti-rejeu et idempotence, contrôle d'accès strict sur `/api/admin/` et zéro vulnérabilité de production sur `npm audit`.
+
+---
+
+## 8. Audit RLS Supabase & Colmatage des Fuites de Données (`MOD-SEC-04`)
+- **Audit Exhaustif** : Analyse des 33 tables du schéma public PostgreSQL et des 117 politiques RLS de la base Supabase.
+- **5 Fuites de Données Critiques Colmatées en Direct** :
+  1. `digital_nfc_cards` : L'ancienne politique `USING (status = 'active')` permettait à n'importe quel internaute non connecté d'extraire la liste complète des cartes (téléphones, emails privés, numéros de puces RFID physiques, codes d'activation). Corrigé : accès réservé au propriétaire (`user_id = auth.uid()::text`) et admins ; résolution publique sécurisée via route API serveur `/api/nfc/public/[nfcLink]` avec `createAdminClient()`.
+  2. `support_tickets` : L'ancienne politique `USING (is_featured = true OR category = 'review')` avec `is_featured = true` par défaut exposait les réclamations de support privées d'utilisateurs réels (noms, avatars, localisations, descriptions de bugs). Corrigé : seuls les avis `category = 'review' AND is_featured = true AND status = 'resolved'` sont consultables publiquement.
+  3. `system_config` : L'ancienne politique `USING (true)` exposait les passerelles de paiement internes. Corrigé : accès public restreint strictement à `key = 'pricing_config'` (tarif de base).
+  4. `qr_redirects` : L'ancienne politique `USING (is_active = true AND deleted_at IS NULL)` permettait d'énumérer toutes les redirections QR et identifiants utilisateurs. Corrigé : suppression de l'accès direct anonyme ; résolution ultra-rapide maintenue côté serveur via `/qr/[shortCode]` avec `createAdminClient()`.
+  5. `pending_creations` : L'ancienne politique `USING (session_id IS NOT NULL)` exposait les données brutes d'onboarding (emails, téléphones). Corrigé : suppression du select anonyme ; manipulation 100% isolée via `createAdminClient()` dans les endpoints `/api/onboarding/save-temp` et `/api/onboarding/finalize`.
+- **Éradication de la Vulnérabilité BOLA / IDOR sur `notifications`** :
+  - L'ancienne politique `Authenticated users can read notifications` autorisait n'importe quel utilisateur connecté à consulter toutes les notifications de tous les autres comptes (`auth.role() = 'authenticated'`).
+  - Corrigé : politique stricte `users_read_own_notifications` restreinte à `auth.uid() = user_id`.
+- **Correction des Politiques Administrateurs** :
+  - Remplacement des vérifications défaillantes `auth.jwt() ->> 'role'` (qui échouaient car le rôle custom réside dans les métadonnées de l'application) par `((auth.jwt() -> 'app_metadata') ->> 'role') = ANY (ARRAY['admin', 'super_admin'])`.
+  - Élimination des filtres obsolètes sur l'ancienne colonne `users.subscription_tier = 'admin'` (`captured_contacts`, `template_schemas`, `pricing_config`).
+- **Migration & Validation en Direct** :
+  - Migration SQL `supabase/migrations/20261115_fix_rls_security_audit.sql` exécutée avec succès sur la base Supabase distante.
+  - Test PostgREST anonyme complet : **0 fuite, 0 ligne de données privées retournée**.

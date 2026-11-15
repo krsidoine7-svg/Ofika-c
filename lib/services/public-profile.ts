@@ -1,5 +1,5 @@
 import { unstable_cache } from 'next/cache';
-import { createPublicClient } from '@/lib/supabase/public';
+import { createAdminClient } from '@/lib/supabase/service-role';
 import { PublicProfile } from '@/lib/types/public-profile';
 
 /**
@@ -9,7 +9,7 @@ import { PublicProfile } from '@/lib/types/public-profile';
  */
 export const getPublicProfile = unstable_cache(
   async (username: string): Promise<PublicProfile | null> => {
-    const supabase = createPublicClient();
+    const supabase = createAdminClient();
     // Assainissement strict pour éviter toute injection dans la clause .or PostgREST
     const cleanUsername = (username?.trim() || '').replace(/[^a-zA-Z0-9_\-]/g, '');
 

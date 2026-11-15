@@ -30,21 +30,15 @@ export default function NFCPublicProfilePage() {
 
         const cardId = params.id as string
 
-        // Récupérer la carte NFC depuis la base de données (table digital_nfc_cards)
-        const { data, error: fetchError } = await supabase
-          .from('digital_nfc_cards')
-          .select('*')
-          .eq('id', cardId)
-          .neq('status', 'draft')
-          .single()
-
-        if (fetchError) {
-          console.error('Error fetching card:', fetchError)
+        // Récupérer la carte NFC via l'API sécurisée du serveur
+        const response = await fetch(`/api/nfc/public/${encodeURIComponent(cardId)}`)
+        if (!response.ok) {
           setError('Carte non trouvée ou inactive')
           return
         }
 
-        if (!data) {
+        const data = await response.json()
+        if (!data || data.error) {
           setError('Profil non trouvé')
           return
         }

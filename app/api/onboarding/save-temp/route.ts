@@ -3,7 +3,7 @@
 // =====================================================
 
 import { NextRequest, NextResponse } from 'next/server'
-import { createClient } from '@/lib/supabase/server'
+import { createAdminClient } from '@/lib/supabase/service-role'
 import { onboardingSaveTempSchema } from '@/lib/validations'
 import { withRateLimit } from '@/lib/security/rate-limiting'
 
@@ -29,7 +29,7 @@ async function handlePOST(request: NextRequest) {
 
     const { session_id, flow_type, step, data } = validationResult.data
 
-    const supabase = await createClient()
+    const supabase = createAdminClient()
 
     // Mapper flow_type ('nfc_card' ou 'public_page') vers type ('nfc' ou 'public_page')
     const mappedType = flow_type === 'nfc_card' ? 'nfc' : 'public_page'
@@ -116,7 +116,7 @@ export async function GET(request: NextRequest) {
       )
     }
 
-    const supabase = await createClient()
+    const supabase = createAdminClient()
 
     const { data, error } = await supabase
       .from('pending_creations')

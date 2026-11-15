@@ -15,7 +15,7 @@ Bienvenue dans la mémoire structurée du projet. Chaque document ci-dessous fai
 ---
 
 ## 🔄 Historique des Mises à Jour
-- **15 Novembre 2026 (Fin de Session 020)** : Refonte de l'onboarding NFC, garantie d'affichage des logos sombres/blancs sur toutes les finitions, résolution de l'erreur d'hydratation, déploiement du pack SEO/WhatsApp et audit de sécurité avec élimination des clés en dur.
+- **15 Novembre 2026 (Fin de Session 020 - MOD-SEC-04)** : Refonte de l'onboarding NFC, garantie d'affichage des logos sombres/blancs, résolution de l'hydratation, pack SEO/WhatsApp, audit de sécurité MOD-SEC-03 (clé en dur, injection PostgREST) et audit approfondi RLS Supabase MOD-SEC-04 (colmatage de 5 fuites de données anonymes, élimination de la faille BOLA sur les notifications, fiabilisation des rôles admin).
 - **15 Novembre 2026 (Matin - Session 019-B)** : Audit complet de la plateforme, refonte Apple/Linear des tableaux de bord et fiabilisation de l'atelier laser, unification sur GeniusPay et conformité RFC des cartes NFC.
 - **08 Novembre 2026 (Soir - Session 019)** : Refonte de la landing page (fusion des sections, simulateur 3D épuré, tarification claire, livraison gratuite Abidjan, déblocage 2FA superadmin).
 - **25 Octobre 2026** : Création de l'index et rédaction de la fiche sur les composants Link-in-Bio et le système de monogrammes / partages QR.

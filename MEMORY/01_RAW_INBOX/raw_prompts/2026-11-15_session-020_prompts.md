@@ -35,3 +35,4 @@ Session majeure consacrée à :
 17. "vasy"
 18. "audit de securité"
 19. "et enregistre tou  jai fini ma session merci dans la meoire san poursser le code"
+20. "Option 1 (Recommandée) : Corriger immédiatement les 2 vulnérabilités identifiées (MOD-SEC-03) et apres Option 2 : Audit approfondi des Politiques RLS (Row Level Security) sur Supabase et coorige tout ce qur tu vois la /goal/goal"

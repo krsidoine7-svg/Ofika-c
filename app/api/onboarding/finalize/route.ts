@@ -4,6 +4,7 @@
 
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
+import { createAdminClient } from '@/lib/supabase/service-role'
 import { generateQRCode } from '@/lib/services/qr-code'
 import { z } from 'zod'
 
@@ -111,9 +112,10 @@ export async function POST(request: NextRequest) {
     }
 
     const mappedType = flow_type === 'nfc_card' ? 'nfc' : 'public_page'
+    const adminSupabase = createAdminClient()
 
     // Récupérer les données temporaires
-    const { data: pendingData, error: fetchError } = await supabase
+    const { data: pendingData, error: fetchError } = await adminSupabase
       .from('pending_creations')
       .select('*')
       .eq('session_id', session_id)
@@ -259,7 +261,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Supprimer les données temporaires
-    await supabase
+    await adminSupabase
       .from('pending_creations')
       .delete()
       .eq('session_id', session_id)
@@ -298,7 +300,8 @@ export async function DELETE(request: NextRequest) {
     const sevenDaysAgo = new Date()
     sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7)
 
-    const { error } = await supabase
+    const adminSupabase = createAdminClient()
+    const { error } = await adminSupabase
       .from('pending_creations')
       .delete()
       .lt('created_at', sevenDaysAgo.toISOString())
