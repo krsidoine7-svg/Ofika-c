@@ -1,8 +1,8 @@
 # 📋 FICHIER PROJET : OFIKA (Plateforme Link-in-Bio & Cartes NFC)
 
-> **Dernière mise à jour** : 08 Novembre 2026 (Session 019)  
-> **Statut Global** : Landing Page épurée, Simulateur 3D et Tarification finalisés, 2FA Superadmin débloqué  
-> **État du Build** : Production Build réussi (`npm run build` Code 0)  
+> **Dernière mise à jour** : 15 Novembre 2026 (Fin de Session 020)  
+> **Statut Global** : Onboarding NFC & Logos fiabilisés, Pack SEO/WhatsApp déployé, Audit de Sécurité validé  
+> **État du Build** : Production Build réussi (`npm run build` Code 0, TypeScript 0 erreur, ESLint 0 avertissement)  
 
 ---
 
@@ -100,6 +100,7 @@ OFIKA est une plateforme permettant à des professionnels et créateurs de gén�
 | **BUG-HYDRAT-NFC-01** | Résolution Erreur d'Hydratation SSR Visualiseur 3D (/onboarding/nfc-card) | ✅ VALIDÉ | Élimination de l'erreur d'hydratation Next.js/Turbopack causée par Framer Motion (`useSpring`, `useTransform`) et les états locaux du visualiseur 3D. Encapsulation dynamique côté client sans SSR (`next/dynamic` avec `ssr: false`) dans `NFCCardIntroStep.tsx` et `NFCCardDesignStepV2.tsx`, couplée à une protection `mounted` dans la page d'onboarding NFC. |
 | **MOD-AUTH-AUDIT-01** | Audit & Unification des Parcours Connexion, Inscription & Get-Started | ✅ VALIDÉ | Audit complet de l'authentification : 1) Remplacement des boutons factices sans lien dans `LoginForm.tsx` par de vrais liens légaux vers `/terms` et `/privacy`. 2) Unification directe de tous les liens de connexion vers le point d'entrée unique `/login` (suppression de l'étape intermédiaire `/auth/login` dans `SignupForm.tsx`, `app/page.tsx`, `get-started/page.tsx`, `forgot-password`, `magic-link`, `reset-password`, `verify-email` et `ProtectedRoute.tsx`). 3) Configuration des redirections permanentes Next.js (`/signup` -> `/auth/signup`, `/register` -> `/auth/signup`, `/signin` -> `/login`, `/auth/login` -> `/login`). |
 | **MOD-SEO-01** | Pack Complet SEO & Viralité Sociale (Open Graph, WhatsApp & Images 1200x630) | ✅ VALIDÉ | Optimisation complète du référencement et du partage social : 1) Déclaration explicite des métadonnées Open Graph et Twitter avec images absolues 1200×630 sur l'accueil (`app/layout.tsx`) et les profils (`app/[username]/page.tsx`). 2) Déblocage universel des avatars WebP, Supabase Storage et Google dans le générateur d'images de profil (`app/[username]/opengraph-image.tsx`) avec badge statutaire « OFIKA · CARTE NFC ». 3) Intégration d'un bouton direct 1-clic « Partager sur WhatsApp » avec message pré-rempli dans `ProfileShareButton.tsx`. 4) Ajout des métadonnées et adresses canoniques manquantes sur `/auth/signup`, `/onboarding/nfc-card` et la page d'accueil `/`. |
+| **MOD-SEC-03** | Audit de Sécurité & Défense en Profondeur | ✅ VALIDÉ | 1) Élimination de la clé secrète Supabase écrite en clair dans `locust-load-tests/scripts/create_test_users.py` au profit de variables d'environnement dynamiques. 2) Assainissement strict du paramètre de recherche de profil public (`lib/services/public-profile.ts`) pour neutraliser toute injection de syntaxe PostgREST. 3) Audit complet des API de paiement (calcul des montants 100% serveur, vérification anti-usurpation IDOR, signatures HMAC-SHA256 GeniusPay anti-rejeu et table d'idempotence). 4) Validation de l'hygiène des dépendances npm (0 vulnérabilité de production). |
 
 ---
 

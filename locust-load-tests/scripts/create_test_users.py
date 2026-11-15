@@ -15,8 +15,8 @@ import urllib.request
 import urllib.error
 
 # ─── Configuration ────────────────────────────────────────────────────────────
-SUPABASE_URL = "https://graqvtzmefiwsafaubcw.supabase.co"
-SERVICE_ROLE_KEY = "sb_secret__PHfikHw86k3-8HbUiRajQ_yd7Ssjbu"
+SUPABASE_URL = os.environ.get("NEXT_PUBLIC_SUPABASE_URL", "https://graqvtzmefiwsafaubcw.supabase.co")
+SERVICE_ROLE_KEY = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "")
 USERS_CSV = os.path.join(os.path.dirname(__file__), "..", "data", "users.csv")
 
 HEADERS = {

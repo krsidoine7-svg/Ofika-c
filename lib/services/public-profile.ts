@@ -10,7 +10,8 @@ import { PublicProfile } from '@/lib/types/public-profile';
 export const getPublicProfile = unstable_cache(
   async (username: string): Promise<PublicProfile | null> => {
     const supabase = createPublicClient();
-    const cleanUsername = username?.trim() || '';
+    // Assainissement strict pour éviter toute injection dans la clause .or PostgREST
+    const cleanUsername = (username?.trim() || '').replace(/[^a-zA-Z0-9_\-]/g, '');
 
     // 1. Chercher dans la table profiles (recherche insensible à la casse avec index)
     const { data: profileData, error: profileError } = await supabase
