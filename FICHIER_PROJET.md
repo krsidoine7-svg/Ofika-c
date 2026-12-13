@@ -1,8 +1,8 @@
 # 📋 FICHIER PROJET : OFIKA (Plateforme Link-in-Bio & Cartes NFC)
 
-> **Dernière mise à jour** : 15 Novembre 2026 (Fin de Session 020)  
-> **Statut Global** : Onboarding NFC & Logos fiabilisés, Pack SEO/WhatsApp déployé, Audit de Sécurité validé  
-> **État du Build** : Production Build réussi (`npm run build` Code 0, TypeScript 0 erreur, ESLint 0 avertissement)  
+> **Dernière mise à jour** : 13 Décembre 2026 (Fin de Session 021 — Clôture OFIKA Saisonnier)  
+> **Statut Global** : OFIKA Saisonnier validé (`M01`–`M07`), Onboarding NFC & Logos fiabilisés, Audit de Sécurité validé  
+> **État du Build** : Production Build réussi (`npm run build` Code 0, `npx tsc --noEmit` 0 erreur, 48 pages statiques + routes dynamiques)  
 
 ---
 
@@ -102,6 +102,10 @@ OFIKA est une plateforme permettant à des professionnels et créateurs de gén�
 | **MOD-SEO-01** | Pack Complet SEO & Viralité Sociale (Open Graph, WhatsApp & Images 1200x630) | ✅ VALIDÉ | Optimisation complète du référencement et du partage social : 1) Déclaration explicite des métadonnées Open Graph et Twitter avec images absolues 1200×630 sur l'accueil (`app/layout.tsx`) et les profils (`app/[username]/page.tsx`). 2) Déblocage universel des avatars WebP, Supabase Storage et Google dans le générateur d'images de profil (`app/[username]/opengraph-image.tsx`) avec badge statutaire « OFIKA · CARTE NFC ». 3) Intégration d'un bouton direct 1-clic « Partager sur WhatsApp » avec message pré-rempli dans `ProfileShareButton.tsx`. 4) Ajout des métadonnées et adresses canoniques manquantes sur `/auth/signup`, `/onboarding/nfc-card` et la page d'accueil `/`. |
 | **MOD-SEC-03** | Audit de Sécurité & Défense en Profondeur | ✅ VALIDÉ | 1) Élimination de la clé secrète Supabase écrite en clair dans `locust-load-tests/scripts/create_test_users.py` au profit de variables d'environnement dynamiques. 2) Assainissement strict du paramètre de recherche de profil public (`lib/services/public-profile.ts`) pour neutraliser toute injection de syntaxe PostgREST. 3) Audit complet des API de paiement (calcul des montants 100% serveur, vérification anti-usurpation IDOR, signatures HMAC-SHA256 GeniusPay anti-rejeu et table d'idempotence). 4) Validation de l'hygiène des dépendances npm (0 vulnérabilité de production). |
 | **MOD-SEC-04** | Audit RLS Supabase & Colmatage des Fuites de Données | ✅ VALIDÉ | 1) Audit exhaustif des 33 tables du schéma public PostgreSQL et des 117 politiques RLS. 2) Colmatage de 5 fuites de données critiques accessibles anonymement (`digital_nfc_cards` : blocage du dump des téléphones/emails/codes d'activation ; `support_tickets` : restriction stricte aux avis résolus validés ; `system_config` : verrouillage des clés passerelles/secrets ; `qr_redirects` : suppression de l'énumération publique ; `pending_creations` : verrouillage des sessions d'onboarding). 3) Éradication de la vulnérabilité BOLA/IDOR sur `notifications` (`auth.role() = 'authenticated'` remplacé par `auth.uid() = user_id`). 4) Correction des politiques d'administration (remplacement des vérifications défaillantes `auth.jwt() ->> 'role'` et colonnes obsolètes `subscription_tier = 'admin'` par `app_metadata ->> 'role'`). 5) Déploiement de la migration SQL `20261115_fix_rls_security_audit.sql` directement sur la base Supabase en direct. 6) Vérification PostgREST : 0 ligne de données sensibles retournée à un appelant non authentifié. |
+| **MOD-SAIS-01** | Moteur & Calendrier des 6 Saisons (`M01` + `M07`) | ✅ VALIDÉ | Création de `lib/config/seasons.ts` : 6 ambiances (Noël/Fin d'année, Saint-Valentin, Printemps, Été, Rentrée Pro, Automne/Black Friday) + mode Neutre, détection automatique par date, validation stricte par liste blanche, assainissement anti-XSS et aperçu privé par URL (`?saison=`). |
+| **MOD-SAIS-02** | Bibliothèque SVG Saisonnière Légère (`M02`) | ✅ VALIDÉ | Création de `components/seasonal/SeasonalSvgAssets.tsx` : ornements titres/boutons, particules vectorielles flottantes (2 variantes/saison) et motifs de coin au scroll, zéro émoji et poids minimal. |
+| **MOD-SAIS-03** | Animations Accueil Textes, Boutons, Scroll & Balade (`M03`, `M04`, `M06`) | ✅ VALIDÉ | Création de `SeasonalContext.tsx` et `SeasonalDecorators.tsx` + keyframes GPU dans `app/globals.css`. Intégration sur `app/page.tsx` et `ModernHero.tsx` : bandeau haut coordonné avec la navbar (fermable `×`), badge offre Tarifs, ornements sur titres/boutons, 6-7 éléments flottants PC (4 sur mobile), apparitions au scroll et respect de `prefers-reduced-motion`. |
+| **MOD-SAIS-04** | Console Admin 1-Clic & API Saisonnière (`M05`) | ✅ VALIDÉ | API publique `/api/public/season`, API Admin protégée RBAC `/api/admin/season` (`requireStaff()` + `AuditService`), page `/dashboard/admin/seasons` (mode Auto / Forcer / Désactiver, galerie 6 saisons, interrupteurs par zone, message personnalisé) et lien sidebar « Saisons & Animations ». |
 
 ---
 
@@ -113,10 +117,18 @@ OFIKA est une plateforme permettant à des professionnels et créateurs de gén�
 - **Décision 05** : Remplacement de tous les emojis par des icônes SVG standardisées pour un rendu corporate haut de gamme.
 - **Décision 06** : La livraison dans tout Abidjan est désormais gratuite par défaut (`SHIPPING_COSTS.ABIDJAN = 0`).
 - **Décision 07** : Épuration radicale du Hero mobile (`components/landing/ModernHero.tsx`) selon `minimalist-skill` : suppression des blocs stickers inclinés orange/rose, uniformisation du texte, CTA statutaire noir mat et réassurance mobile sans puce orpheline.
+- **Décision 08** : Chantier **OFIKA Saisonnier** cadré (Phase 2 validée) : page d'accueil publique uniquement, 6 ambiances (Fin d'année/Noël, Saint-Valentin, Printemps, Été, Rentrée Pro, Automne/Black Friday) + mode Neutre, pilotage via `system_config` + Admin 1-clic (Option B), animations adaptatives Mobile-First & `prefers-reduced-motion` (Option B), bandeau fin + badge Tarifs sans pop-up (Option B).
+- **Décision 09** : Direction Artistique **« Éditorial Chaleureux & Vivant »** (Proposition 2) retenue pour OFIKA Saisonnier : ornements SVG sur-mesure sur titres et boutons CTA, reflet au survol, 6-7 éléments flottants sur PC (4 sur mobile) transparents aux clics (`pointer-events: none`), motifs au scroll et contrastes WCAG AA.
 
 ---
 
-## 4. Prochaines Étapes Recommandées (Pour la prochaine session)
+## 4. Chantier Récent : OFIKA Saisonnier (Implémenté & Testé)
+- **Statut** : Phases 0 à 7 complétées (`M01` à `M07` implémentés).
+- **Tests exécutés** : `npx tsc --noEmit` (0 erreur, `scratch` exclu dans `tsconfig.json`), `npm run build` (Code 0, 48 pages statiques générées), et vérification serveur de production en direct (`/api/public/season` 200 avec saison active `noel`, `/` 200, `/?saison=noel` 200, `/api/admin/season` 401 non authentifié, `/dashboard/admin/seasons` 307 vers `/login`).
+
+---
+
+## 5. Prochaines Étapes Recommandées (Pour la prochaine session)
 1. **Tests Utilisateurs Réels (UAT)** : Vérification des flux de création de profil et commande de carte NFC.
 2. **Optimisation SEO & Meta Tags Sociaux** : Enrichissement des balises Open Graph dynamiques pour les profils partagés sur WhatsApp / LinkedIn.
 3. **Préparation au Déploiement VPS / Vercel** : Validation des variables d'environnement de production.

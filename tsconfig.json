@@ -45,6 +45,7 @@
     "supabase",
     "tests",
     "lib/services/profiles-drizzle.ts",
-    "_archives"
+    "_archives",
+    "scratch"
   ]
 }

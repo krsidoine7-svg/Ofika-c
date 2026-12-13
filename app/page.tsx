@@ -34,12 +34,30 @@ const ModernHero = dynamic(() => import("@/components/landing/ModernHero").then(
   loading: () => <div className="min-h-[600px] w-full bg-white" />
 })
 import { MotionVideoShowcase } from "@/components/landing/MotionVideoShowcase"
+import { EcosystemMockupShowcase } from "@/components/landing/EcosystemMockupShowcase"
 import { ScrollReveal } from "@/components/core/ScrollReveal"
 import { VerifiedReviewsSection } from "@/components/landing/VerifiedReviewsSection"
 
 import { NFC_CARD_BASE_PRICE } from "@/lib/config/pricing"
+import { SeasonalProvider } from "@/components/seasonal/SeasonalContext"
+import {
+  SeasonalBanner,
+  SeasonalButtonDecorator,
+  SeasonalFloatingLayer,
+  SeasonalOfferBadge,
+  SeasonalScrollAccent,
+  SeasonalTitleHighlight,
+} from "@/components/seasonal/SeasonalDecorators"
 
 export default function HomePage() {
+  return (
+    <SeasonalProvider>
+      <HomePageContent />
+    </SeasonalProvider>
+  )
+}
+
+function HomePageContent() {
   // États pour le menu mobile
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 
@@ -145,9 +163,16 @@ export default function HomePage() {
 
   return (
     <div ref={mainContainerRef} className="min-h-screen bg-white relative font-sans">
-      {/* Navigation Premium - Floating Glassmorphism */}
-      <nav className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-7xl">
-        <div className="bg-white/70 backdrop-blur-lg border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.08)] rounded-2xl px-6 py-3 transition-all duration-300 hover:shadow-[0_8px_32px_rgba(0,0,0,0.12)]">
+      {/* Couche flottante saisonnière (transparente aux clics) */}
+      <SeasonalFloatingLayer />
+
+      {/* Bandeau Saisonnier + Navigation Premium coordonnés */}
+      <div className="fixed top-0 left-0 right-0 z-50 pointer-events-none flex flex-col items-center">
+        <div className="w-full pointer-events-auto">
+          <SeasonalBanner />
+        </div>
+        <nav className="mt-3 sm:mt-4 w-[95%] max-w-7xl pointer-events-auto">
+          <div className="bg-white/70 backdrop-blur-lg border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.08)] rounded-2xl px-6 py-3 transition-all duration-300 hover:shadow-[0_8px_32px_rgba(0,0,0,0.12)]">
           <div className="flex items-center justify-between h-12">
             {/* Logo */}
             <Link href="/" className="flex items-center space-x-3 group" onClick={closeMobileMenu}>
@@ -225,8 +250,9 @@ export default function HomePage() {
               </div>
             </div>
           </div>
-        </div>
-      </nav>
+          </div>
+        </nav>
+      </div>
 
       {/* MODERN PREMIUM HERO */}
       <ModernHero />
@@ -237,12 +263,14 @@ export default function HomePage() {
 
 
       {/* SECTION COMBINÉE : SOLUTION, NFC vs QR & POUR QUI */}
-      <section id="solution" className="py-16 sm:py-24 bg-gray-50/70 border-b border-gray-100 overflow-hidden">
-        <div className="container mx-auto px-4 max-w-6xl">
+      <section id="solution" className="py-16 sm:py-24 bg-gray-50/70 border-b border-gray-100 overflow-hidden relative">
+        <SeasonalScrollAccent position="top-right" />
+        <SeasonalScrollAccent position="bottom-left" />
+        <div className="container mx-auto px-4 max-w-6xl relative z-10">
           {/* En-tête de section - Style Minimaliste & Éditorial */}
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-neutral-900 tracking-tight leading-[1.18] sm:leading-[1.15] mb-4">
-              Le sans contact pour vos rencontres, <br />
+              Le sans contact pour vos <SeasonalTitleHighlight>rencontres</SeasonalTitleHighlight>, <br />
               <span className="text-neutral-400 font-normal">le QR code pour tous vos supports.</span>
             </h2>
             <p className="text-base sm:text-lg text-neutral-600 leading-relaxed max-w-2xl mx-auto">
@@ -356,6 +384,9 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ÉCOSYSTÈME & MOCKUPS PRO OFIKA */}
+      <EcosystemMockupShowcase />
+
       {/* DEMO SECTION */}
       <section id="demo" className="py-16 sm:py-24 bg-gradient-to-b from-white via-orange-50/25 to-white border-b border-gray-100 overflow-hidden">
         <div className="container mx-auto px-4 max-w-6xl">
@@ -377,8 +408,9 @@ export default function HomePage() {
       </section>
 
       {/* PRICING SECTION - REDESIGN LUMINEUX & ÉPURÉ */}
-      <section id="pricing" className="py-20 sm:py-28 bg-gray-50/70 border-b border-gray-100 overflow-hidden">
-        <div className="container mx-auto px-4 max-w-6xl">
+      <section id="pricing" className="py-20 sm:py-28 bg-gray-50/70 border-b border-gray-100 overflow-hidden relative">
+        <SeasonalScrollAccent position="top-left" />
+        <div className="container mx-auto px-4 max-w-6xl relative z-10">
           {/* En-tête de section - Style Minimaliste & Éditorial */}
           <div className="text-center mb-12 sm:mb-16 max-w-2xl mx-auto">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-neutral-900 tracking-tight leading-[1.18] sm:leading-[1.15] mb-4">
@@ -445,9 +477,12 @@ export default function HomePage() {
             {/* OFFRE 2 : CARTE NFC PHYSIQUE */}
             <div className="bg-white rounded-2xl border-2 border-neutral-950 p-7 sm:p-8 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow relative">
               <div>
-                <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-neutral-950 text-white mb-4">
-                  Édition physique • Recommandé
-                </span>
+                <div className="flex flex-wrap items-center gap-2 mb-4">
+                  <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-neutral-950 text-white">
+                    Édition physique • Recommandé
+                  </span>
+                </div>
+                <SeasonalOfferBadge />
                 <h3 className="text-2xl font-bold text-neutral-900 mb-1">Carte NFC Physique</h3>
                 <p className="text-sm text-neutral-500 mb-5">Le geste sans contact qui marque vos rencontres.</p>
                 
@@ -485,12 +520,14 @@ export default function HomePage() {
                 </ul>
               </div>
 
-              <Link href="/get-started" className="block w-full">
-                <Button size="lg" className="w-full h-12 rounded-xl bg-neutral-950 hover:bg-black text-white font-semibold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm active:scale-[0.98]">
-                  <span>Commander ma carte</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Button>
-              </Link>
+              <SeasonalButtonDecorator className="w-full">
+                <Link href="/get-started" className="block w-full">
+                  <Button size="lg" className="w-full h-12 rounded-xl bg-neutral-950 hover:bg-black text-white font-semibold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm active:scale-[0.98]">
+                    <span>Commander ma carte</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Button>
+                </Link>
+              </SeasonalButtonDecorator>
             </div>
 
             {/* OFFRE 3 : ENTREPRISES & ÉQUIPES */}
@@ -563,12 +600,13 @@ export default function HomePage() {
 
       {/* SECTION CTA SIMPLE, DIRECTE & CLAIRE (STYLE MINIMALISTE ÉDITORIAL) */}
       <section className="py-16 sm:py-24 bg-white relative overflow-hidden">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <SeasonalScrollAccent position="top-right" />
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="relative rounded-2xl sm:rounded-3xl bg-neutral-50/80 border border-neutral-200/80 p-8 sm:p-14 lg:p-16 text-center max-w-4xl mx-auto shadow-sm">
             
             {/* Titre direct & percutant style éditorial */}
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-neutral-900 tracking-tight leading-[1.18] sm:leading-[1.15] mb-4">
-              Prêt à moderniser vos rencontres ? <br className="hidden sm:inline" />
+              Prêt à moderniser vos <SeasonalTitleHighlight>rencontres</SeasonalTitleHighlight> ? <br className="hidden sm:inline" />
               <span className="text-neutral-400 font-normal">Créez votre profil en 2 minutes.</span>
             </h2>
 
@@ -579,12 +617,14 @@ export default function HomePage() {
 
             {/* Boutons d'Action Directs - Duo Harmonieux Noir Mat & Blanc Pur */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 max-w-md sm:max-w-none mx-auto">
-              <Link href="/onboarding/public-page" className="w-full sm:w-auto">
-                <Button size="lg" className="w-full sm:w-auto h-12 sm:h-13 px-8 bg-neutral-950 hover:bg-black text-white rounded-xl text-sm sm:text-base font-semibold shadow-sm transition-all active:scale-[0.98] flex items-center justify-center gap-2 group cursor-pointer">
-                  <span>Créer mon profil gratuit</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </Button>
-              </Link>
+              <SeasonalButtonDecorator className="w-full sm:w-auto">
+                <Link href="/onboarding/public-page" className="block w-full sm:w-auto">
+                  <Button size="lg" className="w-full sm:w-auto h-12 sm:h-13 px-8 bg-neutral-950 hover:bg-black text-white rounded-xl text-sm sm:text-base font-semibold shadow-sm transition-all active:scale-[0.98] flex items-center justify-center gap-2 group cursor-pointer">
+                    <span>Créer mon profil gratuit</span>
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </Button>
+                </Link>
+              </SeasonalButtonDecorator>
               <Link href="https://wa.me/2250503681588?text=Bonjour%20Ofika%20je%20souhaite%20commander%20une%20carte%20NFC" target="_blank" className="w-full sm:w-auto">
                 <Button variant="outline" size="lg" className="w-full sm:w-auto h-12 sm:h-13 px-7 border-neutral-300 hover:border-neutral-950 bg-white hover:bg-neutral-50 text-neutral-900 rounded-xl text-sm sm:text-base font-semibold shadow-xs transition-all active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer">
                   <MessageCircle className="w-4 h-4 text-emerald-600 shrink-0" />

@@ -5,12 +5,18 @@ import { useRef, useState, useEffect } from 'react'
 import { Button } from '@/components/ui/button'
 import { ArrowRight, Smartphone, Check } from 'lucide-react'
 import Link from 'next/link'
+import { useSeasonal } from '@/components/seasonal/SeasonalContext'
+import {
+    SeasonalButtonDecorator,
+    SeasonalTitleHighlight,
+} from '@/components/seasonal/SeasonalDecorators'
 
 interface ModernHeroProps {
     videoUrl?: string
 }
 
 export const ModernHero = ({ videoUrl }: ModernHeroProps) => {
+    const { hasVisibleBanner } = useSeasonal()
     const sectionRef = useRef<HTMLElement>(null)
     const cardRef = useRef<HTMLDivElement>(null)
     const [isHovered, setIsHovered] = useState(false)
@@ -59,7 +65,11 @@ export const ModernHero = ({ videoUrl }: ModernHeroProps) => {
         <section 
             ref={sectionRef}
             suppressHydrationWarning
-            className="relative pt-24 pb-16 sm:pt-32 sm:pb-24 lg:pt-36 lg:pb-28 overflow-hidden bg-white"
+            className={`relative pb-16 sm:pb-24 lg:pb-28 overflow-hidden bg-white transition-[padding] duration-300 ${
+                hasVisibleBanner
+                    ? 'pt-36 sm:pt-40 lg:pt-44'
+                    : 'pt-24 sm:pt-32 lg:pt-36'
+            }`}
         >
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 max-w-7xl">
                 {/* --- GRILLE 2 COLONNES : TEXTE À GAUCHE / SHOWCASE DUAL-CARD À DROITE --- */}
@@ -86,7 +96,9 @@ export const ModernHero = ({ videoUrl }: ModernHeroProps) => {
                             className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-neutral-900 tracking-tight leading-[1.18] sm:leading-[1.15] mb-5"
                         >
                             Partagez vos coordonnées <br />
-                            <span className="text-neutral-900">d&apos;un simple geste,</span>{' '}
+                            <span className="text-neutral-900">
+                                <SeasonalTitleHighlight>d&apos;un simple geste,</SeasonalTitleHighlight>
+                            </span>{' '}
                             <span className="text-neutral-400 font-normal">sans carte papier.</span>
                         </motion.h1>
 
@@ -107,15 +119,17 @@ export const ModernHero = ({ videoUrl }: ModernHeroProps) => {
                             transition={{ duration: 0.5, delay: 0.3 }}
                             className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4"
                         >
-                            <Link href="/onboarding/public-page" className="w-full sm:w-auto">
-                                <Button 
-                                    size="lg" 
-                                    className="w-full sm:w-auto h-12 sm:h-13 px-8 bg-neutral-950 hover:bg-black text-white rounded-xl text-sm sm:text-base font-semibold transition-all duration-200 flex items-center justify-center gap-2 shadow-sm active:scale-[0.98]"
-                                >
-                                    <span>Créer mon profil gratuit</span>
-                                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                                </Button>
-                            </Link>
+                            <SeasonalButtonDecorator className="w-full sm:w-auto">
+                                <Link href="/onboarding/public-page" className="block w-full sm:w-auto">
+                                    <Button 
+                                        size="lg" 
+                                        className="w-full sm:w-auto h-12 sm:h-13 px-8 bg-neutral-950 hover:bg-black text-white rounded-xl text-sm sm:text-base font-semibold transition-all duration-200 flex items-center justify-center gap-2 shadow-sm active:scale-[0.98]"
+                                    >
+                                        <span>Créer mon profil gratuit</span>
+                                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                                    </Button>
+                                </Link>
+                            </SeasonalButtonDecorator>
                         </motion.div>
 
                         {/* Réassurance mobile soignée (sans rupture de ligne disgracieuse) */}

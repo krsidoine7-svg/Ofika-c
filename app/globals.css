@@ -399,3 +399,72 @@
     pointer-events: auto;
   }
 }
+
+/* =====================================================
+   OFIKA SAISONNIER — Animations GPU Légères (M03 / M04)
+   ===================================================== */
+@keyframes seasonalFloatDrift {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--seasonal-opacity, 0.45);
+  }
+  50% {
+    transform: translate3d(var(--drift-x, 22px), 42vh, 0) rotate(var(--drift-rot, 14deg));
+    opacity: var(--seasonal-opacity, 0.45);
+  }
+  88% {
+    opacity: var(--seasonal-opacity, 0.45);
+  }
+  100% {
+    transform: translate3d(calc(var(--drift-x, 22px) * -0.6), 92vh, 0) rotate(calc(var(--drift-rot, 14deg) * 2));
+    opacity: 0;
+  }
+}
+
+@keyframes seasonalGentleBob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-4deg);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0) rotate(4deg);
+  }
+}
+
+@keyframes seasonalShineSweep {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+.seasonal-drift-item {
+  will-change: transform, opacity;
+  animation: seasonalFloatDrift var(--drift-duration, 16s) linear infinite;
+  animation-delay: var(--drift-delay, 0s);
+}
+
+.seasonal-bob-ornament {
+  will-change: transform;
+  animation: seasonalGentleBob 4.2s ease-in-out infinite;
+}
+
+.group:hover .seasonal-btn-shine,
+.seasonal-btn-trigger:hover .seasonal-btn-shine {
+  animation: seasonalShineSweep 0.75s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seasonal-drift-item,
+  .seasonal-bob-ornament,
+  .seasonal-btn-shine {
+    animation: none !important;
+  }
+  .seasonal-drift-item {
+    display: none !important;
+  }
+}
