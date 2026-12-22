@@ -21,6 +21,7 @@ export default function robots(): MetadataRoute.Robots {
     '/onboarding/nfc-card',
     '/qr/',   // redirections de QR codes
     '/nfc/',  // redirections de cartes NFC (doublons des profils)
+    '/studio', // studio interne de test de rendu des profils publics
   ]
 
   return {

@@ -16,6 +16,12 @@ import {
   Moon,
   ShoppingBag,
   Leaf,
+  IdCard,
+  Building2,
+  Zap,
+  Columns2,
+  Gem,
+  Sun,
   type LucideIcon
 } from "lucide-react"
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select'
@@ -54,6 +60,16 @@ const TEMPLATE_ICONS: Record<TemplateId, { icon: LucideIcon; color: string }> = 
   boutique: { icon: ShoppingBag, color: 'text-orange-600' },
   organique: { icon: Leaf, color: 'text-amber-700' },
   suisse: { icon: Briefcase, color: 'text-red-600' },
+  badge_vip: { icon: IdCard, color: 'text-slate-900' },
+  cabinet: { icon: Building2, color: 'text-emerald-900' },
+  pop_atelier: { icon: Zap, color: 'text-orange-600' },
+  diptyque: { icon: Columns2, color: 'text-blue-900' },
+  royal_agni: { icon: Gem, color: 'text-amber-600' },
+  tissage_akan: { icon: Sun, color: 'text-orange-700' },
+  senoufo: { icon: Sparkles, color: 'text-amber-800' },
+  baoule: { icon: Crown, color: 'text-blue-900' },
+  bete: { icon: Leaf, color: 'text-red-900' },
+  dioula: { icon: Star, color: 'text-indigo-900' },
 }
 
 const templates = TEMPLATES.map((t) => ({ ...t, name: t.label, ...TEMPLATE_ICONS[t.id] }))

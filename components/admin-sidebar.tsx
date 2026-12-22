@@ -53,6 +53,7 @@ const navGroups = [
       { label: 'Tickets & Support', icon: LifeBuoy, href: '/dashboard/admin/tickets' },
       { label: 'Broadcast', icon: Megaphone, href: '/dashboard/admin/broadcast' },
       { label: 'Design & Templates', icon: Palette, href: '/dashboard/admin/themes' },
+      { label: 'Studio Rendu Live', icon: Sparkles, href: '/studio' },
       { label: 'Saisons & Animations', icon: Sparkles, href: '/dashboard/admin/seasons' },
     ]
   },

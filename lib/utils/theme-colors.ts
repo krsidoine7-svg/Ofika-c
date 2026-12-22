@@ -62,6 +62,16 @@ const TEMPLATE_COLOR_DEFAULTS: Record<TemplateId, TemplateColorDefaults> = {
   boutique: { primary: '#c2562d', secondary: '#1f7a45', primaryLabel: 'Couleur de la marque', secondaryLabel: 'Bouton Commander' },
   organique: { primary: '#efe6da', secondary: '#8a5a44', primaryLabel: 'Fond de la page', secondaryLabel: 'Bouton Réserver et détails' },
   suisse: { primary: '#ffffff', secondary: '#d6371f', primaryLabel: 'Fond de la page', secondaryLabel: 'Point de couleur et bouton' },
+  badge_vip: { primary: '#e9edf3', secondary: '#0f172a', primaryLabel: 'Fond de la page', secondaryLabel: 'En-tête du pass & bouton' },
+  cabinet: { primary: '#14332a', secondary: '#b8944f', primaryLabel: 'Bandeau institutionnel', secondaryLabel: 'Filets & icônes or' },
+  pop_atelier: { primary: '#fffdf4', secondary: '#ff5c28', primaryLabel: 'Fond papier', secondaryLabel: 'Couleur pop (CTA, badges)' },
+  diptyque: { primary: '#1d3557', secondary: '#d4a373', primaryLabel: 'Panneau couleur', secondaryLabel: 'Accent sable / laiton' },
+  royal_agni: { primary: '#062d42', secondary: '#f5b700', primaryLabel: 'Bleu pétrole Kita', secondaryLabel: 'Or royal Kita' },
+  tissage_akan: { primary: '#ffffff', secondary: '#d94e1f', primaryLabel: 'Centre blanc pur', secondaryLabel: 'Orange paniers & frises' },
+  senoufo: { primary: '#dccab3', secondary: '#5c3818', primaryLabel: 'Toile sable fresque', secondaryLabel: 'Brun terre Korhogo' },
+  baoule: { primary: '#ffffff', secondary: '#0d3b7a', primaryLabel: 'Centre blanc lumineux', secondaryLabel: 'Bleu cobalt & or foil' },
+  bete: { primary: '#181210', secondary: '#c43c26', primaryLabel: 'Ébène sculptural', secondaryLabel: 'Rouge-cuivre masque' },
+  dioula: { primary: '#ffffff', secondary: '#b91c1c', primaryLabel: 'Blanc galerie pur', secondaryLabel: 'Rouge galon perlé' },
 }
 
 /** Couleurs d'origine et libellés du template donné (gère aussi les anciens identifiants). */

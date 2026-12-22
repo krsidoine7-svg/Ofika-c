@@ -9,6 +9,16 @@ import { LinkInBioImmersif } from './templates/LinkInBioImmersif'
 import { LinkInBioBoutique } from './templates/LinkInBioBoutique'
 import { LinkInBioOrganique } from './templates/LinkInBioOrganique'
 import { LinkInBioSuisse } from './templates/LinkInBioSuisse'
+import { LinkInBioBadgeVip } from './templates/LinkInBioBadgeVip'
+import { LinkInBioCabinet } from './templates/LinkInBioCabinet'
+import { LinkInBioPopAtelier } from './templates/LinkInBioPopAtelier'
+import { LinkInBioDiptyque } from './templates/LinkInBioDiptyque'
+import { LinkInBioRoyalAgni } from './templates/LinkInBioRoyalAgni'
+import { LinkInBioTissageAkan } from './templates/LinkInBioTissageAkan'
+import { LinkInBioSenoufo } from './templates/LinkInBioSenoufo'
+import { LinkInBioBaoule } from './templates/LinkInBioBaoule'
+import { LinkInBioBete } from './templates/LinkInBioBete'
+import { LinkInBioDioula } from './templates/LinkInBioDioula'
 import { isCurrentTemplate, resolveTemplateId, type TemplateId } from '@/lib/templates/registry'
 
 const COMPONENTS: Record<TemplateId, ComponentType<any>> = {
@@ -20,6 +30,16 @@ const COMPONENTS: Record<TemplateId, ComponentType<any>> = {
   boutique: LinkInBioBoutique,
   organique: LinkInBioOrganique,
   suisse: LinkInBioSuisse,
+  badge_vip: LinkInBioBadgeVip,
+  cabinet: LinkInBioCabinet,
+  pop_atelier: LinkInBioPopAtelier,
+  diptyque: LinkInBioDiptyque,
+  royal_agni: LinkInBioRoyalAgni,
+  tissage_akan: LinkInBioTissageAkan,
+  senoufo: LinkInBioSenoufo,
+  baoule: LinkInBioBaoule,
+  bete: LinkInBioBete,
+  dioula: LinkInBioDioula,
 }
 
 interface ProfileTemplateRendererProps {

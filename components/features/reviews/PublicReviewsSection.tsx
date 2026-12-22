@@ -15,7 +15,7 @@ export function PublicReviewsSection({ profileId, className }: PublicReviewsSect
     const [loading, setLoading] = useState(true)
 
     useEffect(() => {
-        if (!profileId || profileId === 'preview') {
+        if (!profileId || profileId === 'preview' || profileId.startsWith('preview-')) {
             setReviews([])
             setLoading(false)
             return

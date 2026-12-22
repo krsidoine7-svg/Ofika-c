@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
+import Link from 'next/link'
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -18,7 +19,8 @@ import {
   Users,
   TrendingUp,
   Award,
-  Eye
+  Eye,
+  ExternalLink
 } from "lucide-react"
 
 // Données d'exemple enrichies pour la prévisualisation Admin
@@ -97,12 +99,19 @@ export default function AdminThemesOnboardingStylePage() {
           </div>
           <h1 className="text-2xl sm:text-3xl font-black text-gray-900 tracking-tight flex items-center gap-3">
             <Palette className="w-7 h-7 sm:w-8 sm:h-8 text-orange-500 shrink-0" />
-            Galerie & Aperçu des 8 Designs
+            Galerie & Aperçu des {TEMPLATES.length} Designs
           </h1>
           <p className="text-xs sm:text-sm text-gray-500 font-medium leading-relaxed">
-            Interface identique à <code className="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-orange-600">/onboarding/public-page</code> pour tester et valider l'apparence des 8 thèmes.
+            Interface identique à <code className="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-orange-600">/onboarding/public-page</code> pour tester et valider l&apos;apparence des {TEMPLATES.length} thèmes.
           </p>
         </div>
+        <Link
+          href={`/studio?template=${selectedTemplate}`}
+          className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-xl bg-[#0f1115] hover:bg-black text-white text-xs font-semibold transition-colors shrink-0"
+        >
+          <ExternalLink className="w-3.5 h-3.5" />
+          <span>Ouvrir le Studio (Condition réelle)</span>
+        </Link>
       </div>
 
       {/* Interface Onboarding Style */}

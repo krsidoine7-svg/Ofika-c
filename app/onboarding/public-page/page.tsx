@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Stepper, Step } from '@/components/ui/stepper'
-import { ArrowLeft, CheckCircle, Globe, Eye, Palette, Sparkles, LayoutGrid, Leaf, Star, ShoppingBag, Moon, Briefcase, Crown, Users, Copy, Check, ExternalLink, LayoutDashboard, CreditCard } from 'lucide-react'
+import { ArrowLeft, CheckCircle, Globe, Eye, Palette, Sparkles, LayoutGrid, Leaf, Star, ShoppingBag, Moon, Briefcase, Crown, Users, Copy, Check, ExternalLink, LayoutDashboard, CreditCard, IdCard, Building2, Zap, Columns2, Gem, Sun } from 'lucide-react'
 import { TemplateSelectionStep } from '@/components/features/profiles/TemplateSelectionStep'
 import { OnboardingWizard } from '@/components/features/profiles/onboarding/OnboardingWizard'
 import { MobileWysiwygEditor } from '@/components/features/onboarding/public-page/MobileWysiwygEditor'
@@ -34,6 +34,16 @@ const availableTemplates = [
   { id: 'boutique', label: 'Boutique', icon: ShoppingBag },
   { id: 'organique', label: 'Organique', icon: Leaf },
   { id: 'suisse', label: 'Suisse', icon: Briefcase },
+  { id: 'badge_vip', label: 'Badge VIP', icon: IdCard },
+  { id: 'cabinet', label: 'Cabinet', icon: Building2 },
+  { id: 'pop_atelier', label: 'Pop Atelier', icon: Zap },
+  { id: 'diptyque', label: 'Diptyque', icon: Columns2 },
+  { id: 'royal_agni', label: 'Royal Kita', icon: Gem },
+  { id: 'tissage_akan', label: 'Paniers & Vannerie', icon: Sun },
+  { id: 'senoufo', label: 'Sénoufo · Fresque', icon: Sparkles },
+  { id: 'baoule', label: 'Éclat Or & Wax', icon: Crown },
+  { id: 'bete', label: 'Masque & Bordeaux', icon: Leaf },
+  { id: 'dioula', label: 'Galerie Afro N&B', icon: Star },
 ]
 
 type CreationStep = 'form' | 'template' | 'signup' | 'success'
@@ -111,6 +121,12 @@ export default function PublicPageOnboardingPage() {
 
   useEffect(() => {
     setMounted(true)
+    if (typeof window !== 'undefined') {
+      const requestedDesign = new URLSearchParams(window.location.search).get('design')
+      if (requestedDesign) {
+        setSelectedDesign(resolveTemplateId(requestedDesign))
+      }
+    }
   }, [])
 
   const handleProfileFormChange = useCallback((data: any) => {

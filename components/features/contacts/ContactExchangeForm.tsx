@@ -76,9 +76,19 @@ export function ContactExchangeForm({
         }
 
         setLoading(true)
-        const supabase = createClient()
+        const isPreviewProfile = !profileId || profileId === 'preview' || profileId.startsWith('preview-')
 
         try {
+            if (isPreviewProfile) {
+                setSuccess(true)
+                toast.success('Simulation réussie (mode aperçu, aucune donnée enregistrée)')
+                setTimeout(() => {
+                    onSuccess?.()
+                }, 800)
+                return
+            }
+
+            const supabase = createClient()
             if (profileId) {
                 const { error } = await supabase.from('captured_contacts').insert({
                     profile_id: profileId,

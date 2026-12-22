@@ -30,7 +30,13 @@ import {
   ArrowRight,
   Link,
   Info,
-  Check
+  Check,
+  IdCard,
+  Building2,
+  Zap,
+  Columns2,
+  Gem,
+  Sun
 } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ProfileTemplateRenderer } from '@/components/features/profiles/ProfileTemplateRenderer'
@@ -677,6 +683,16 @@ export function ProfileSelectionStep({
                     { id: 'boutique', name: 'Boutique', icon: ShoppingBag, color: 'text-orange-600', bg: 'bg-orange-50' },
                     { id: 'organique', name: 'Organique', icon: Leaf, color: 'text-amber-700', bg: 'bg-amber-50' },
                     { id: 'suisse', name: 'Suisse', icon: Briefcase, color: 'text-red-600', bg: 'bg-red-50' },
+                    { id: 'badge_vip', name: 'Badge VIP', icon: IdCard, color: 'text-slate-800', bg: 'bg-slate-100' },
+                    { id: 'cabinet', name: 'Cabinet', icon: Building2, color: 'text-emerald-900', bg: 'bg-emerald-50' },
+                    { id: 'pop_atelier', name: 'Pop Atelier', icon: Zap, color: 'text-orange-600', bg: 'bg-orange-50' },
+                    { id: 'diptyque', name: 'Diptyque', icon: Columns2, color: 'text-blue-900', bg: 'bg-blue-50' },
+                    { id: 'royal_agni', name: 'Royal Agni', icon: Gem, color: 'text-amber-600', bg: 'bg-amber-50' },
+                    { id: 'tissage_akan', name: 'Tissage Akan', icon: Sun, color: 'text-orange-700', bg: 'bg-orange-50' },
+                    { id: 'senoufo', name: 'Sénoufo', icon: Sparkles, color: 'text-amber-800', bg: 'bg-amber-50' },
+                    { id: 'baoule', name: 'Baoulé', icon: Gem, color: 'text-blue-900', bg: 'bg-blue-50' },
+                    { id: 'bete', name: 'Bété', icon: Leaf, color: 'text-red-900', bg: 'bg-red-50' },
+                    { id: 'dioula', name: 'Dioula', icon: Globe, color: 'text-indigo-900', bg: 'bg-indigo-50' },
                   ].map((design) => (
                     <button
                       key={design.id}

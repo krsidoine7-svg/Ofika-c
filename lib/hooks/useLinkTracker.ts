@@ -50,10 +50,14 @@ export function useLinkTracker(profileId: string) {
         return
       }
 
-      // On ne veut pas bloquer l'ouverture du lien si le tracking échoue
-      trackLinkClick(profileId, linkId, safeUrl).catch(err => {
-        console.error('Error tracking link click:', err)
-      })
+      // En mode aperçu / studio, on ouvre le lien sans polluer les statistiques en base
+      const isPreviewProfile = !profileId || profileId === 'preview' || profileId.startsWith('preview-')
+      if (!isPreviewProfile) {
+        // On ne veut pas bloquer l'ouverture du lien si le tracking échoue
+        trackLinkClick(profileId, linkId, safeUrl).catch(err => {
+          console.error('Error tracking link click:', err)
+        })
+      }
       
       // Ouverture réelle et sécurisée du lien
       if (typeof window !== 'undefined') {

@@ -239,6 +239,8 @@ export async function middleware(request: NextRequest) {
 
   // 5. HEADERS DE SÉCURITÉ OWASP (CSP, HSTS, etc.)
   const isDev = process.env.NODE_ENV === 'development'
+  // Seule la route interne /studio/preview est autorisée en iframe same-origin (pour le Studio de rendu)
+  const allowSameOriginFrame = path === '/studio/preview'
   const cspHeader = `
     default-src 'self';
     script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://*.supabase.co https://*.vercel-scripts.com https://*.vercel-insights.com https://*.google.com https://*.sentry.io https://*.ingest.sentry.io https://*.ingest.us.sentry.io;
@@ -252,13 +254,13 @@ export async function middleware(request: NextRequest) {
     object-src 'none';
     base-uri 'self';
     form-action 'self';
-    frame-ancestors 'none';
+    frame-ancestors ${allowSameOriginFrame ? "'self'" : "'none'"};
     ${isDev ? "" : "upgrade-insecure-requests;"}
   `.replace(/\s{2,}/g, ' ').trim()
 
   const securityHeaders = {
     'Content-Security-Policy': cspHeader,
-    'X-Frame-Options': 'DENY',
+    'X-Frame-Options': allowSameOriginFrame ? 'SAMEORIGIN' : 'DENY',
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
     'X-XSS-Protection': '1; mode=block',

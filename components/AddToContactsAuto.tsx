@@ -82,7 +82,37 @@ export function AddToContactsAuto({
     })
   }, [])
 
+  const downloadLocalVCard = (): boolean => {
+    try {
+      const baseUrl = typeof window !== 'undefined' ? window.location.origin : ''
+      const vcardContent = generateCompleteVCard(profile, baseUrl)
+      const blob = new Blob([vcardContent], { type: 'text/vcard;charset=utf-8' })
+      const url = URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      link.href = url
+      link.download = `${(profile.name || 'contact').replace(/[^a-zA-Z0-9\s-]/g, '').replace(/\s+/g, '_') || 'contact'}.vcf`
+      link.style.display = 'none'
+      document.body.appendChild(link)
+      link.click()
+      setTimeout(() => {
+        if (document.body.contains(link)) {
+          document.body.removeChild(link)
+        }
+        URL.revokeObjectURL(url)
+      }, 300)
+      return true
+    } catch (fallbackErr) {
+      console.error('Erreur génération locale vCard:', fallbackErr)
+      return false
+    }
+  }
+
   const downloadVCard = async (): Promise<boolean> => {
+    const isPreviewProfile = !profile?.id || profile.id === 'preview' || String(profile.id).startsWith('preview-')
+    if (isPreviewProfile) {
+      return downloadLocalVCard()
+    }
+
     try {
       const baseUrl = typeof window !== 'undefined' ? window.location.origin : ''
       const identifier = (profile as any).custom_url || (profile as any).username || profile.id
@@ -114,26 +144,7 @@ export function AddToContactsAuto({
       return true
     } catch (error) {
       console.warn('Erreur téléchargement serveur, tentative locale:', error)
-      // Fallback local hors-ligne en cas de coupure réseau
-      try {
-        const baseUrl = typeof window !== 'undefined' ? window.location.origin : ''
-        const vcardContent = generateCompleteVCard(profile, baseUrl)
-        const blob = new Blob([vcardContent], { type: 'text/vcard;charset=utf-8' })
-        const url = URL.createObjectURL(blob)
-        const link = document.createElement('a')
-        link.href = url
-        link.download = `${(profile.name || 'contact').replace(/\s+/g, '_')}.vcf`
-        document.body.appendChild(link)
-        link.click()
-        setTimeout(() => {
-          document.body.removeChild(link)
-          URL.revokeObjectURL(url)
-        }, 300)
-        return true
-      } catch (fallbackErr) {
-        console.error('Erreur fallback vCard:', fallbackErr)
-        return false
-      }
+      return downloadLocalVCard()
     }
   }
 
@@ -155,11 +166,16 @@ export function AddToContactsAuto({
         setContactAdded(true)
         onContactAdded?.()
 
-        // Tracking d'analyse unifié
-        trackContactAction(profile.id, 'vcard_download').catch(e => console.error('Error tracking contact download:', e))
+        // Tracking d'analyse unifié (ignoré en mode aperçu/studio)
+        const isPreviewProfile = !profile?.id || profile.id === 'preview' || String(profile.id).startsWith('preview-')
+        if (!isPreviewProfile) {
+          trackContactAction(profile.id, 'vcard_download').catch(e => console.error('Error tracking contact download:', e))
+        }
 
         toast.success("Fiche contact prête !", {
-          description: "Ajoutée directement à votre carnet d'adresses.",
+          description: isPreviewProfile
+            ? "Fiche .vcf de test générée localement (mode aperçu)."
+            : "Ajoutée directement à votre carnet d'adresses.",
           duration: 4000,
         })
       } else {
